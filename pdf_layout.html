@@ -1,0 +1,166 @@
+
+  <!DOCTYPE html>
+  <html>
+  <head>
+    <meta charset="utf-8">
+    <title>KhetiDwar Screenshot Submission</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap');
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Outfit', sans-serif;
+        background-color: #030705;
+        color: #f3f4f6;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .page {
+        page-break-after: always;
+        width: 210mm;
+        height: 297mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        box-sizing: border-box;
+        padding: 24mm 20mm;
+        position: relative;
+        background: radial-gradient(circle at 10% 10%, rgba(16, 185, 129, 0.04) 0%, transparent 60%), #040806;
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        border-bottom: 2px solid rgba(16, 185, 129, 0.2);
+        padding-bottom: 15px;
+      }
+      .logo {
+        font-size: 24px;
+        font-weight: 800;
+        color: #f3f4f6;
+      }
+      .logo span {
+        color: #10b981;
+      }
+      .badge {
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        color: #10b981;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 9999px;
+      }
+      .title {
+        font-size: 26px;
+        font-weight: 800;
+        margin-top: 30px;
+        margin-bottom: 8px;
+        color: #f3f4f6;
+        text-align: center;
+      }
+      .subtitle {
+        font-size: 14px;
+        color: #9ca3af;
+        margin-bottom: 30px;
+        text-align: center;
+      }
+      .img-container {
+        flex-grow: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        max-height: 160mm;
+        overflow: hidden;
+      }
+      img {
+        max-width: 100%;
+        max-height: 100%;
+        border-radius: 12px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5),
+                    0 0 0 1px rgba(255, 255, 255, 0.05);
+        object-fit: contain;
+      }
+      .mobile-img {
+        max-height: 100%;
+        border-radius: 20px;
+      }
+      .footer {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        padding-top: 20px;
+        font-size: 12px;
+        color: #6b7280;
+      }
+      .footer-id {
+        font-weight: 600;
+        color: #10b981;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- PAGE 1: Home Desktop -->
+    <div class="page">
+      <div class="header">
+        <div class="logo">🌿 Kheti<span>Dwar</span></div>
+        <div class="badge">W2 Deliverable</div>
+      </div>
+      <div>
+        <div class="title">Home Page - Desktop View</div>
+        <div class="subtitle">Full width responsive display of KhetiDwar web app (1920x1080)</div>
+      </div>
+      <div class="img-container">
+        <img src="home_desktop.png" alt="Home Desktop">
+      </div>
+      <div class="footer">
+        <div>Submission Pack: W2_FrontendScreenshots_26101226.pdf</div>
+        <div class="footer-id">Intern ID: 26101226</div>
+      </div>
+    </div>
+
+    <!-- PAGE 2: Home Mobile -->
+    <div class="page">
+      <div class="header">
+        <div class="logo">🌿 Kheti<span>Dwar</span></div>
+        <div class="badge">W2 Deliverable</div>
+      </div>
+      <div>
+        <div class="title">Home Page - Mobile View</div>
+        <div class="subtitle">Mobile preset (Pixel 5) demonstrating responsive wrapping and layout (393x851)</div>
+      </div>
+      <div class="img-container">
+        <img class="mobile-img" src="home_mobile.png" alt="Home Mobile">
+      </div>
+      <div class="footer">
+        <div>Submission Pack: W2_FrontendScreenshots_26101226.pdf</div>
+        <div class="footer-id">Intern ID: 26101226</div>
+      </div>
+    </div>
+
+    <!-- PAGE 3: Dashboard Desktop -->
+    <div class="page">
+      <div class="header">
+        <div class="logo">🌿 Kheti<span>Dwar</span></div>
+        <div class="badge">W2 Deliverable</div>
+      </div>
+      <div>
+        <div class="title">Dashboard - Desktop View</div>
+        <div class="subtitle">Inner dashboard containing NPK crop predictor and metrics (1920x1080)</div>
+      </div>
+      <div class="img-container">
+        <img src="dashboard_desktop.png" alt="Dashboard Desktop">
+      </div>
+      <div class="footer">
+        <div>Submission Pack: W2_FrontendScreenshots_26101226.pdf</div>
+        <div class="footer-id">Intern ID: 26101226</div>
+      </div>
+    </div>
+  </body>
+  </html>
+  

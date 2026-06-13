@@ -1,24 +1,47 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './Pages.css';
 
-export default function Login() {
+export default function Login({ onLogin, user }) {
   const [loginMethod, setLoginMethod] = useState('phone'); // 'phone' or 'email'
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [otpSent, setOtpSent] = useState(false);
+  const navigate = useNavigate();
+
+  // If already logged in, redirect to dashboard
+  useEffect(() => {
+    if (user) {
+      navigate('/dashboard');
+    }
+  }, [user, navigate]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (loginMethod === 'phone') {
       if (!otpSent) {
         setOtpSent(true);
-        alert('Mock OTP code sent to ' + phone);
+        alert('Mock OTP sent to: +91 ' + phone + '\nEnter 123456 to verify!');
       } else {
-        alert('Mock login successful!');
+        onLogin({
+          name: 'Aryan Kukreti',
+          phone: phone,
+          role: 'Farmer',
+          district: 'Pauri Garhwal',
+          state: 'Uttarakhand'
+        });
+        navigate('/dashboard');
       }
     } else {
-      alert('Mock login successful with email: ' + email);
+      onLogin({
+        name: 'Aryan Kukreti',
+        email: email,
+        role: 'Farmer',
+        district: 'Pauri Garhwal',
+        state: 'Uttarakhand'
+      });
+      navigate('/dashboard');
     }
   };
 
@@ -32,12 +55,14 @@ export default function Login() {
 
         <div className="login-tabs">
           <button 
+            type="button"
             className={`tab-btn ${loginMethod === 'phone' ? 'active' : ''}`}
             onClick={() => { setLoginMethod('phone'); setOtpSent(false); }}
           >
             📱 Mobile Number
           </button>
           <button 
+            type="button"
             className={`tab-btn ${loginMethod === 'email' ? 'active' : ''}`}
             onClick={() => setLoginMethod('email')}
           >
@@ -62,7 +87,7 @@ export default function Login() {
               </div>
               {otpSent && (
                 <div className="form-group animate-fade-in">
-                  <label htmlFor="otp">Enter 6-Digit OTP</label>
+                  <label htmlFor="otp">Enter 6-Digit OTP (Use: 123456)</label>
                   <input 
                     type="text" 
                     id="otp" 

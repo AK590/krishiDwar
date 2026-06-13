@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import './Navbar.css';
 
-export default function Navbar() {
+export default function Navbar({ user, onLogout }) {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
 
@@ -43,7 +43,14 @@ export default function Navbar() {
             <Link to="/dashboard" className={`nav-link ${isActive('/dashboard')}`} onClick={closeMenu}>Dashboard</Link>
           </li>
           <li className="nav-item">
-            <Link to="/login" className="nav-link-btn" onClick={closeMenu}>Login</Link>
+            {user ? (
+              <div className="user-nav-actions">
+                <span className="user-greeting">👋 {user.name}</span>
+                <button onClick={() => { onLogout(); closeMenu(); }} className="nav-logout-btn">Logout</button>
+              </div>
+            ) : (
+              <Link to="/login" className="nav-link-btn" onClick={closeMenu}>Login</Link>
+            )}
           </li>
         </ul>
       </div>

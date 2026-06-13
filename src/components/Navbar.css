@@ -189,3 +189,52 @@
     padding: 12px 40px;
   }
 }
+
+/* User Auth Navigation */
+.user-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.user-greeting {
+  font-weight: 600;
+  color: #10b981;
+  font-size: 0.95rem;
+}
+
+.nav-logout-btn {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  padding: 8px 18px;
+  border-radius: 9999px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+}
+
+.nav-logout-btn:hover {
+  background: #ef4444;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .user-nav-actions {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .user-greeting {
+    font-size: 1.15rem;
+  }
+  
+  .nav-logout-btn {
+    font-size: 1.1rem;
+    padding: 10px 32px;
+  }
+}
+
