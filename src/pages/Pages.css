@@ -688,3 +688,158 @@
   color: #f3f4f6;
 }
 
+/* Local Weather Widget */
+.weather-panel {
+  margin-bottom: 24px;
+}
+
+.weather-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.weather-location {
+  font-size: 0.95rem;
+  color: #10b981;
+  font-weight: 600;
+}
+
+.weather-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.weather-stat-box {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.weather-stat-val {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f3f4f6;
+  margin-bottom: 4px;
+}
+
+.weather-stat-lbl {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.weather-advice-box {
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #f59e0b;
+}
+
+/* Mandi Rates Live Search */
+.mandi-panel {
+  margin-bottom: 24px;
+}
+
+.mandi-search-wrapper {
+  margin-bottom: 16px;
+}
+
+.mandi-search-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  outline: none;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.mandi-search-input:focus {
+  border-color: #10b981;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.mandi-rate-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.mandi-rate-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.mandi-rate-item:hover {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(16, 185, 129, 0.15);
+}
+
+.mandi-crop-info {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.mandi-crop-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f3f4f6;
+}
+
+.mandi-crop-dist {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.mandi-crop-pricing {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+}
+
+.mandi-crop-price {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #10b981;
+}
+
+.mandi-crop-trend {
+  font-size: 0.75rem;
+}
+
+.mandi-crop-trend.high {
+  color: #10b981;
+}
+
+.mandi-crop-trend.normal {
+  color: #9ca3af;
+}
+
+.mandi-crop-trend.low {
+  color: #ef4444;
+}
+

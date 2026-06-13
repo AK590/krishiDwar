@@ -14,6 +14,22 @@ export default function Dashboard({ user }) {
   const [scanProgress, setScanProgress] = useState(0);
   const [scanResult, setScanResult] = useState(null);
 
+  // Mandi Search state
+  const [mandiSearch, setMandiSearch] = useState('');
+
+  const mandiRates = [
+    { crop: 'Wheat', rate: '2,450', district: 'Dehradun', trend: 'High' },
+    { crop: 'Rice (Basmati)', rate: '6,200', district: 'Haridwar', trend: 'Normal' },
+    { crop: 'Potato', rate: '1,200', district: 'Almora', trend: 'Low' },
+    { crop: 'Maize', rate: '2,150', district: 'Nainital', trend: 'Normal' },
+    { crop: 'Onion', rate: '1,800', district: 'Pauri Garhwal', trend: 'High' }
+  ];
+
+  const filteredRates = mandiRates.filter(item => 
+    item.crop.toLowerCase().includes(mandiSearch.toLowerCase()) ||
+    item.district.toLowerCase().includes(mandiSearch.toLowerCase())
+  );
+
   const handlePredict = (e) => {
     e.preventDefault();
     if (soilN > 70 && soilP > 50) {
@@ -197,23 +213,88 @@ export default function Dashboard({ user }) {
           </section>
         </div>
 
-        {/* Right column panels (Schemes) */}
-        <section className="dashboard-panel active-schemes">
-          <h2>Recommended Government Schemes</h2>
-          <p className="panel-desc">Available subsidies matching your profile.</p>
-          <div className="scheme-list">
-            <div className="scheme-item">
-              <h4>PM Kisan Samman Nidhi</h4>
-              <p>Direct benefit transfer of ₹6,000 per year to small landholding farmers.</p>
-              <span className="scheme-badge applied">Applied</span>
+        {/* Right column panels */}
+        <div className="dashboard-column">
+          {/* Weather Widget */}
+          <section className="dashboard-panel weather-panel">
+            <div className="weather-header">
+              <h2>Local Weather</h2>
+              <span className="weather-location">📍 {user ? user.district : 'Pauri Garhwal'}</span>
             </div>
-            <div className="scheme-item">
-              <h4>Subsidized Micro-Irrigation Scheme</h4>
-              <p>Up to 80% subsidy for installing drip and sprinkler irrigation systems.</p>
-              <span className="scheme-badge eligible">Eligible</span>
+            <div className="weather-stats-grid">
+              <div className="weather-stat-box">
+                <div className="weather-stat-val">28°C</div>
+                <div className="weather-stat-lbl">Temp</div>
+              </div>
+              <div className="weather-stat-box">
+                <div className="weather-stat-val">65%</div>
+                <div className="weather-stat-lbl">Humidity</div>
+              </div>
+              <div className="weather-stat-box">
+                <div className="weather-stat-val">38%</div>
+                <div className="weather-stat-lbl">Soil Moisture</div>
+              </div>
             </div>
-          </div>
-        </section>
+            <div className="weather-advice-box">
+              ⚠️ <strong>Advice:</strong> Optimal soil moisture for Wheat sowing. Light rain showers expected in 48 hours. Protect harvested grains.
+            </div>
+          </section>
+
+          {/* Mandi Live Rates */}
+          <section className="dashboard-panel mandi-panel">
+            <h2>Mandi Rates live Search</h2>
+            <p className="panel-desc">Search current crop prices across Uttarakhand mandis.</p>
+            <div className="mandi-search-wrapper">
+              <input 
+                type="text" 
+                placeholder="Search by crop name or district..." 
+                className="mandi-search-input"
+                value={mandiSearch}
+                onChange={(e) => setMandiSearch(e.target.value)}
+              />
+            </div>
+            <div className="mandi-rate-list">
+              {filteredRates.length > 0 ? (
+                filteredRates.map((item, index) => (
+                  <div key={index} className="mandi-rate-item animate-fade-in">
+                    <div className="mandi-crop-info">
+                      <span className="mandi-crop-name">{item.crop}</span>
+                      <span className="mandi-crop-dist">{item.district} Mandi</span>
+                    </div>
+                    <div className="mandi-crop-pricing">
+                      <span className="mandi-crop-price">₹{item.rate}</span>
+                      <span className={`mandi-crop-trend ${item.trend.toLowerCase()}`}>
+                        {item.trend === 'High' ? '▲ High' : item.trend === 'Low' ? '▼ Low' : '● Stable'}
+                      </span>
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <p style={{ textAlign: 'center', color: '#6b7280', fontSize: '0.9rem', marginTop: '10px' }}>
+                  No matching Mandi rates found.
+                </p>
+              )}
+            </div>
+          </section>
+
+          {/* Schemes */}
+          <section className="dashboard-panel active-schemes">
+            <h2>Government Schemes</h2>
+            <p className="panel-desc">Subsidies matching your profile.</p>
+            <div className="scheme-list">
+              <div className="scheme-item">
+                <h4>PM Kisan Samman Nidhi</h4>
+                <p>Direct benefit transfer of ₹6,000 per year to small landholding farmers.</p>
+                <span className="scheme-badge applied">Applied</span>
+              </div>
+              <div className="scheme-item">
+                <h4>Subsidized Micro-Irrigation Scheme</h4>
+                <p>Up to 80% subsidy for drip and sprinkler irrigation systems.</p>
+                <span className="scheme-badge eligible">Eligible</span>
+              </div>
+            </div>
+          </section>
+        </div>
       </div>
     </div>
   );
