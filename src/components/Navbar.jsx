@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import './Navbar.css';
 
-export default function Navbar({ user, onLogout }) {
+export default function Navbar({ user, onLogout, theme, onToggleTheme }) {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
 
@@ -26,11 +26,16 @@ export default function Navbar({ user, onLogout }) {
           <span className="logo-text">Kheti<span className="accent">Dwar</span></span>
         </Link>
 
-        <button className={`menu-toggle ${isOpen ? 'open' : ''}`} onClick={toggleMenu} aria-label="Toggle Navigation">
-          <span className="bar"></span>
-          <span className="bar"></span>
-          <span className="bar"></span>
-        </button>
+        <div className="nav-right-actions-mobile">
+          <button onClick={onToggleTheme} className="theme-toggle-btn-mobile" aria-label="Toggle Theme">
+            {theme === 'dark' ? '☀️' : '🌙'}
+          </button>
+          <button className={`menu-toggle ${isOpen ? 'open' : ''}`} onClick={toggleMenu} aria-label="Toggle Navigation">
+            <span className="bar"></span>
+            <span className="bar"></span>
+            <span className="bar"></span>
+          </button>
+        </div>
 
         <ul className={`nav-menu ${isOpen ? 'show' : ''}`}>
           <li className="nav-item">
@@ -41,6 +46,14 @@ export default function Navbar({ user, onLogout }) {
           </li>
           <li className="nav-item">
             <Link to="/dashboard" className={`nav-link ${isActive('/dashboard')}`} onClick={closeMenu}>Dashboard</Link>
+          </li>
+          <li className="nav-item">
+            <Link to="/ui-demo" className={`nav-link ${isActive('/ui-demo')}`} onClick={closeMenu}>UI Library</Link>
+          </li>
+          <li className="nav-item theme-toggle-container">
+            <button onClick={() => { onToggleTheme(); closeMenu(); }} className="theme-toggle-btn" aria-label="Toggle Theme">
+              {theme === 'dark' ? '☀️ Light' : '🌙 Dark'}
+            </button>
           </li>
           <li className="nav-item">
             {user ? (

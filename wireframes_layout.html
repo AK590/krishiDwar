@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>KhetiDwar Lo-Fi Wireframes</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap');
+    
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Outfit', sans-serif;
+      background-color: #f3f4f6;
+      color: #374151;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    
+    /* A4 page sizes */
+    .page {
+      page-break-after: always;
+      width: 210mm;
+      height: 297mm;
+      margin: 0 auto;
+      background-color: #ffffff;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      box-sizing: border-box;
+      padding: 20mm;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      border: 1px solid #e5e7eb;
+    }
+    
+    /* Wireframe Components (gray boxes, lo-fi style) */
+    .wf-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      height: 16mm;
+      border: 2px dashed #9ca3af;
+      background-color: #f3f4f6;
+      padding: 0 10px;
+      box-sizing: border-box;
+      margin-bottom: 8mm;
+    }
+    
+    .wf-logo {
+      width: 35mm;
+      height: 8mm;
+      background-color: #d1d5db;
+      border: 1px solid #9ca3af;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    
+    .wf-nav-links {
+      display: flex;
+      gap: 5mm;
+    }
+    
+    .wf-nav-link {
+      width: 15mm;
+      height: 6mm;
+      background-color: #e5e7eb;
+      border: 1px solid #d1d5db;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+    }
+    
+    .wf-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #4b5563;
+      margin-bottom: 2mm;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .wf-subtitle {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-bottom: 8mm;
+    }
+    
+    /* Content Wireframe Panels */
+    .wf-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6mm;
+      border: 2px dashed #9ca3af;
+      padding: 6mm;
+      background-color: #f9fafb;
+      margin-bottom: 8mm;
+      box-sizing: border-box;
+    }
+    
+    .wf-hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3mm;
+    }
+    
+    .wf-box-lg {
+      height: 14mm;
+      background-color: #e5e7eb;
+      border: 1px solid #d1d5db;
+    }
+    
+    .wf-box-md {
+      height: 8mm;
+      background-color: #e5e7eb;
+      border: 1px solid #d1d5db;
+    }
+    
+    .wf-box-sm {
+      height: 5mm;
+      background-color: #e5e7eb;
+      border: 1px solid #d1d5db;
+    }
+    
+    .wf-hero-right {
+      border: 2px dashed #d1d5db;
+      background-color: #f3f4f6;
+      height: 40mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #9ca3af;
+    }
+    
+    .wf-grid-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6mm;
+      margin-bottom: 8mm;
+    }
+    
+    .wf-card {
+      border: 2px dashed #9ca3af;
+      padding: 6mm;
+      background-color: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      gap: 3mm;
+      box-sizing: border-box;
+    }
+    
+    .wf-icon-box {
+      width: 10mm;
+      height: 10mm;
+      background-color: #d1d5db;
+      border: 1px solid #9ca3af;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+    }
+    
+    .wf-footer {
+      border: 2px dashed #9ca3af;
+      height: 20mm;
+      background-color: #f3f4f6;
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #9ca3af;
+    }
+    
+    .page-footer-info {
+      position: absolute;
+      bottom: 6mm;
+      left: 20mm;
+      right: 20mm;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #9ca3af;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 2mm;
+    }
+    
+    /* Dashboard Specific Grid */
+    .wf-dash-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 6mm;
+      flex-grow: 1;
+    }
+    
+    .wf-dash-main {
+      display: flex;
+      flex-direction: column;
+      gap: 6mm;
+    }
+    
+    .wf-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4mm;
+    }
+    
+    .wf-metric {
+      border: 2px dashed #9ca3af;
+      background-color: #f9fafb;
+      padding: 4mm;
+      height: 24mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-sizing: border-box;
+    }
+    
+    .wf-panel {
+      border: 2px dashed #9ca3af;
+      background-color: #f9fafb;
+      padding: 6mm;
+      box-sizing: border-box;
+    }
+    
+    .wf-form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2mm;
+      margin-bottom: 4mm;
+    }
+    
+    .wf-slider-line {
+      height: 2mm;
+      background-color: #d1d5db;
+      border-radius: 1mm;
+      position: relative;
+    }
+    
+    .wf-slider-thumb {
+      width: 4mm;
+      height: 4mm;
+      background-color: #9ca3af;
+      border-radius: 50%;
+      position: absolute;
+      top: -1mm;
+      left: 40%;
+    }
+    
+    /* Login Screen centered box */
+    .wf-login-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-grow: 1;
+    }
+    
+    .wf-login-card {
+      border: 2px dashed #9ca3af;
+      background-color: #f9fafb;
+      width: 100mm;
+      padding: 8mm;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 5mm;
+    }
+    
+    .wf-login-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2mm;
+    }
+    
+    .wf-login-tab {
+      height: 8mm;
+      background-color: #e5e7eb;
+      border: 1px solid #d1d5db;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+    }
+    
+    .wf-login-tab.active {
+      background-color: #d1d5db;
+      border-color: #9ca3af;
+      font-weight: 600;
+    }
+    
+    /* AI Scanner Layout */
+    .wf-scanner-box {
+      border: 2px dashed #9ca3af;
+      background-color: #f9fafb;
+      height: 50mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4mm;
+    }
+    
+    .wf-spinner-circle {
+      width: 10mm;
+      height: 10mm;
+      border: 4px solid #e5e7eb;
+      border-top-color: #9ca3af;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCREEN 1: HOME PAGE WIREFRAME -->
+  <div class="page">
+    <div class="wf-header">
+      <div class="wf-logo">Logo: KhetiDwar</div>
+      <div class="wf-nav-links">
+        <div class="wf-nav-link">Home</div>
+        <div class="wf-nav-link">About</div>
+        <div class="wf-nav-link">Dashboard</div>
+        <div class="wf-nav-link">UI Lib</div>
+        <div class="wf-nav-link">Login</div>
+      </div>
+    </div>
+    
+    <div class="wf-title">Screen 1: Home Page Wireframe</div>
+    <div class="wf-subtitle">Layout skeleton for visitor landing page</div>
+    
+    <div class="wf-hero">
+      <div class="wf-hero-left">
+        <div class="wf-box-lg"></div> <!-- Title -->
+        <div class="wf-box-md"></div> <!-- Description -->
+        <div class="wf-box-sm" style="width: 40mm;"></div> <!-- Button -->
+      </div>
+      <div class="wf-hero-right">
+        [Illustration Box: Smart Farm Digital Mockup]
+      </div>
+    </div>
+    
+    <div class="wf-grid-cards">
+      <div class="wf-card">
+        <div class="wf-icon-box">Icon</div>
+        <div class="wf-box-sm" style="width: 30mm;"></div>
+        <div class="wf-box-md"></div>
+      </div>
+      <div class="wf-card">
+        <div class="wf-icon-box">Icon</div>
+        <div class="wf-box-sm" style="width: 30mm;"></div>
+        <div class="wf-box-md"></div>
+      </div>
+      <div class="wf-card">
+        <div class="wf-icon-box">Icon</div>
+        <div class="wf-box-sm" style="width: 30mm;"></div>
+        <div class="wf-box-md"></div>
+      </div>
+      <div class="wf-card">
+        <div class="wf-icon-box">Icon</div>
+        <div class="wf-box-sm" style="width: 30mm;"></div>
+        <div class="wf-box-md"></div>
+      </div>
+    </div>
+    
+    <div class="wf-footer">
+      [Footer Block: Legal links, contact, district portal info]
+    </div>
+    
+    <div class="page-footer-info">
+      <div>Document: Figma wireframe lo-fi pack</div>
+      <div>Page 1 of 5 | Intern ID: 26101226</div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: DASHBOARD WIREFRAME -->
+  <div class="page">
+    <div class="wf-header">
+      <div class="wf-logo">Logo: KhetiDwar</div>
+      <div class="wf-nav-links">
+        <div class="wf-nav-link">Home</div>
+        <div class="wf-nav-link">About</div>
+        <div class="wf-nav-link">Dashboard</div>
+        <div class="wf-nav-link">UI Lib</div>
+        <div class="wf-nav-link">Logout</div>
+      </div>
+    </div>
+    
+    <div class="wf-title">Screen 2: Farmer Console Dashboard</div>
+    <div class="wf-subtitle">Core user workspace dashboard containing metrics & tools</div>
+    
+    <div class="wf-dash-layout">
+      <div class="wf-dash-main">
+        <div class="wf-metrics-row">
+          <div class="wf-metric">
+            <div class="wf-box-sm" style="width: 15mm; height: 3mm;"></div>
+            <div class="wf-box-md" style="height: 6mm;"></div>
+            <div class="wf-box-sm" style="height: 2mm;"></div>
+          </div>
+          <div class="wf-metric">
+            <div class="wf-box-sm" style="width: 15mm; height: 3mm;"></div>
+            <div class="wf-box-md" style="height: 6mm;"></div>
+            <div class="wf-box-sm" style="height: 2mm;"></div>
+          </div>
+          <div class="wf-metric">
+            <div class="wf-box-sm" style="width: 15mm; height: 3mm;"></div>
+            <div class="wf-box-md" style="height: 6mm;"></div>
+            <div class="wf-box-sm" style="height: 2mm;"></div>
+          </div>
+        </div>
+        
+        <div class="wf-panel">
+          <div class="wf-box-sm" style="width: 40mm; height: 5mm; margin-bottom: 4mm;"></div>
+          <div class="wf-form-group">
+            <div class="wf-box-sm" style="width: 25mm; height: 3mm;"></div>
+            <div class="wf-slider-line"><div class="wf-slider-thumb"></div></div>
+          </div>
+          <div class="wf-form-group">
+            <div class="wf-box-sm" style="width: 25mm; height: 3mm;"></div>
+            <div class="wf-slider-line"><div class="wf-slider-thumb" style="left: 60%"></div></div>
+          </div>
+          <div class="wf-box-md" style="width: 30mm; margin-top: 4mm;"></div>
+        </div>
+      </div>
+      
+      <div class="wf-dash-side" style="display: flex; flex-direction: column; gap: 6mm;">
+        <div class="wf-panel" style="height: 40mm;">
+          <div class="wf-box-sm" style="width: 25mm; height: 4mm; margin-bottom: 4mm;"></div>
+          <div class="wf-box-md" style="margin-bottom: 2mm;"></div>
+          <div class="wf-box-md"></div>
+        </div>
+        
+        <div class="wf-panel" style="height: 45mm;">
+          <div class="wf-box-sm" style="width: 25mm; height: 4mm; margin-bottom: 4mm;"></div>
+          <div class="wf-box-md" style="margin-bottom: 2mm;"></div>
+          <div class="wf-box-md"></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="wf-footer">
+      [Footer Block]
+    </div>
+    
+    <div class="page-footer-info">
+      <div>Document: Figma wireframe lo-fi pack</div>
+      <div>Page 2 of 5 | Intern ID: 26101226</div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: DETAIL/LIST VIEW WIREFRAME -->
+  <div class="page">
+    <div class="wf-header">
+      <div class="wf-logo">Logo: KhetiDwar</div>
+      <div class="wf-nav-links">
+        <div class="wf-nav-link">Home</div>
+        <div class="wf-nav-link">About</div>
+        <div class="wf-nav-link">Dashboard</div>
+        <div class="wf-nav-link">UI Lib</div>
+        <div class="wf-nav-link">Logout</div>
+      </div>
+    </div>
+    
+    <div class="wf-title">Screen 3: Mandi Rates Detail / List View</div>
+    <div class="wf-subtitle">Searchable Mandi crop price list overview screen</div>
+    
+    <div class="wf-panel" style="margin-bottom: 6mm;">
+      <div class="wf-box-sm" style="width: 30mm; height: 4mm; margin-bottom: 3mm;"></div>
+      <div class="wf-box-md" style="border: 1px solid #9ca3af; background-color: #ffffff;"></div> <!-- Search bar placeholder -->
+    </div>
+    
+    <div style="display: flex; flex-direction: column; gap: 4mm; margin-bottom: 8mm;">
+      <div class="wf-panel" style="display: flex; justify-content: space-between; align-items: center; padding: 4mm;">
+        <div>
+          <div class="wf-box-sm" style="width: 20mm; height: 4mm; margin-bottom: 2mm;"></div>
+          <div class="wf-box-sm" style="width: 15mm; height: 3mm;"></div>
+        </div>
+        <div class="wf-box-md" style="width: 20mm;"></div>
+      </div>
+      <div class="wf-panel" style="display: flex; justify-content: space-between; align-items: center; padding: 4mm;">
+        <div>
+          <div class="wf-box-sm" style="width: 20mm; height: 4mm; margin-bottom: 2mm;"></div>
+          <div class="wf-box-sm" style="width: 15mm; height: 3mm;"></div>
+        </div>
+        <div class="wf-box-md" style="width: 20mm;"></div>
+      </div>
+      <div class="wf-panel" style="display: flex; justify-content: space-between; align-items: center; padding: 4mm;">
+        <div>
+          <div class="wf-box-sm" style="width: 20mm; height: 4mm; margin-bottom: 2mm;"></div>
+          <div class="wf-box-sm" style="width: 15mm; height: 3mm;"></div>
+        </div>
+        <div class="wf-box-md" style="width: 20mm;"></div>
+      </div>
+      <div class="wf-panel" style="display: flex; justify-content: space-between; align-items: center; padding: 4mm;">
+        <div>
+          <div class="wf-box-sm" style="width: 20mm; height: 4mm; margin-bottom: 2mm;"></div>
+          <div class="wf-box-sm" style="width: 15mm; height: 3mm;"></div>
+        </div>
+        <div class="wf-box-md" style="width: 20mm;"></div>
+      </div>
+    </div>
+    
+    <div class="wf-footer">
+      [Footer Block]
+    </div>
+    
+    <div class="page-footer-info">
+      <div>Document: Figma wireframe lo-fi pack</div>
+      <div>Page 3 of 5 | Intern ID: 26101226</div>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: LOGIN/SIGNUP WIREFRAME -->
+  <div class="page">
+    <div class="wf-header">
+      <div class="wf-logo">Logo: KhetiDwar</div>
+      <div class="wf-nav-links">
+        <div class="wf-nav-link">Home</div>
+        <div class="wf-nav-link">About</div>
+        <div class="wf-nav-link">Dashboard</div>
+        <div class="wf-nav-link">UI Lib</div>
+        <div class="wf-nav-link">Login</div>
+      </div>
+    </div>
+    
+    <div class="wf-title">Screen 4: Login & Authentication portal</div>
+    <div class="wf-subtitle">Centered user authentication access card layout</div>
+    
+    <div class="wf-login-wrapper">
+      <div class="wf-login-card">
+        <div class="wf-box-md" style="width: 40mm; margin: 0 auto;"></div> <!-- Title placeholder -->
+        <div class="wf-box-sm" style="width: 60mm; margin: 0 auto 4mm auto;"></div> <!-- Subtext placeholder -->
+        
+        <div class="wf-login-tabs">
+          <div class="wf-login-tab active">Tab: Mobile OTP</div>
+          <div class="wf-login-tab">Tab: Email Password</div>
+        </div>
+        
+        <div class="wf-form-group">
+          <div class="wf-box-sm" style="width: 25mm; height: 3mm;"></div>
+          <div class="wf-box-md" style="background-color: #ffffff;"></div>
+        </div>
+        
+        <div class="wf-form-group">
+          <div class="wf-box-sm" style="width: 25mm; height: 3mm;"></div>
+          <div class="wf-box-md" style="background-color: #ffffff;"></div>
+        </div>
+        
+        <div class="wf-box-md" style="background-color: #d1d5db; height: 10mm; border: 1px solid #9ca3af; margin-top: 4mm;"></div>
+      </div>
+    </div>
+    
+    <div class="wf-footer">
+      [Footer Block]
+    </div>
+    
+    <div class="page-footer-info">
+      <div>Document: Figma wireframe lo-fi pack</div>
+      <div>Page 4 of 5 | Intern ID: 26101226</div>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: AI FEATURE SCREEN (LEAF SCANNER) -->
+  <div class="page">
+    <div class="wf-header">
+      <div class="wf-logo">Logo: KhetiDwar</div>
+      <div class="wf-nav-links">
+        <div class="wf-nav-link">Home</div>
+        <div class="wf-nav-link">About</div>
+        <div class="wf-nav-link">Dashboard</div>
+        <div class="wf-nav-link">UI Lib</div>
+        <div class="wf-nav-link">Logout</div>
+      </div>
+    </div>
+    
+    <div class="wf-title">Screen 5: AI Leaf Scanner Feature</div>
+    <div class="wf-subtitle">Leaf camera capture, scanner progress, and AI diagnostic results</div>
+    
+    <div style="display: flex; flex-direction: column; gap: 6mm; flex-grow: 1; margin-bottom: 8mm;">
+      <div class="wf-panel">
+        <div class="wf-box-sm" style="width: 30mm; height: 4mm; margin-bottom: 3mm;"></div>
+        <div class="wf-box-md" style="width: 60mm;"></div> <!-- Dropdown placeholder -->
+      </div>
+      
+      <div class="wf-scanner-box">
+        <div class="wf-spinner-circle"></div>
+        <div class="wf-box-sm" style="width: 50mm; height: 4mm;"></div> <!-- scanning percentage -->
+      </div>
+      
+      <div class="wf-panel" style="background-color: #f9fafb; display: flex; flex-direction: column; gap: 3mm;">
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #e5e7eb; padding-bottom: 2mm;">
+          <div class="wf-box-sm" style="width: 45mm; height: 4mm;"></div>
+          <div class="wf-box-sm" style="width: 20mm; height: 4mm;"></div>
+        </div>
+        <div class="wf-box-md"></div>
+        <div class="wf-box-sm"></div>
+      </div>
+    </div>
+    
+    <div class="wf-footer">
+      [Footer Block]
+    </div>
+    
+    <div class="page-footer-info">
+      <div>Document: Figma wireframe lo-fi pack</div>
+      <div>Page 5 of 5 | Intern ID: 26101226</div>
+    </div>
+  </div>
+
+</body>
+</html>

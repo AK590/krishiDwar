@@ -6,18 +6,42 @@
   font-weight: 400;
 
   color-scheme: dark;
+  
+  /* Theme Variables (Dark Mode default) */
   --color-bg: #060c09;
+  --color-bg-dark: #030705;
+  --color-navbar-bg: rgba(10, 20, 15, 0.85);
   --color-primary: #10b981;
   --color-primary-dark: #059669;
+  --color-primary-light: rgba(16, 185, 129, 0.1);
   --color-accent: #f59e0b;
   --color-text-main: #f3f4f6;
   --color-text-muted: #9ca3af;
   --color-card-bg: rgba(255, 255, 255, 0.02);
+  --color-card-border: rgba(255, 255, 255, 0.06);
+  --color-border: rgba(16, 185, 129, 0.15);
+  --color-input-bg: rgba(255, 255, 255, 0.04);
+  --color-input-border: rgba(255, 255, 255, 0.08);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Light Theme Variables */
+body.light-theme {
+  color-scheme: light;
+  --color-bg: #f4f8f6;
+  --color-bg-dark: #e8eee8;
+  --color-navbar-bg: rgba(232, 238, 232, 0.85);
+  --color-text-main: #1f2937;
+  --color-text-muted: #4b5563;
+  --color-card-bg: rgba(255, 255, 255, 0.8);
+  --color-card-border: rgba(16, 185, 129, 0.12);
+  --color-border: rgba(16, 185, 129, 0.2);
+  --color-input-bg: rgba(255, 255, 255, 0.95);
+  --color-input-border: rgba(16, 185, 129, 0.2);
 }
 
 * {
@@ -32,6 +56,7 @@ body {
   background-color: var(--color-bg);
   color: var(--color-text-main);
   overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Custom Scrollbar */
@@ -40,7 +65,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #040806;
+  background: var(--color-bg-dark);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -54,7 +79,7 @@ body {
 
 /* Main content wrapper */
 .main-content {
-  min-height: calc(100vh - 70px - 300px); /* viewport height minus navbar and footer approx */
+  min-height: calc(100vh - 70px - 300px);
 }
 
 /* Selection */
@@ -65,8 +90,14 @@ body {
 
 a {
   font-family: inherit;
+  transition: color 0.2s ease;
 }
 
 button {
   font-family: inherit;
+}
+
+/* Smooth Transitions for Components */
+.navbar, .footer, .feature-card, .dashboard-panel, .metric-card, .login-card, .about-card, .about-item {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
