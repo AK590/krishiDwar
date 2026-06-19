@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Input, Button } from '../components/ui';
 import './Pages.css';
 
 export default function Login({ onLogin, user }) {
@@ -22,7 +23,6 @@ export default function Login({ onLogin, user }) {
     if (loginMethod === 'phone') {
       if (!otpSent) {
         setOtpSent(true);
-        alert('Mock OTP sent to: +91 ' + phone + '\nEnter 123456 to verify!');
       } else {
         onLogin({
           name: 'Aryan Kukreti',
@@ -54,80 +54,71 @@ export default function Login({ onLogin, user }) {
         </div>
 
         <div className="login-tabs">
-          <button 
-            type="button"
-            className={`tab-btn ${loginMethod === 'phone' ? 'active' : ''}`}
+          <Button 
+            variant={loginMethod === 'phone' ? 'primary' : 'secondary'}
+            size="sm"
             onClick={() => { setLoginMethod('phone'); setOtpSent(false); }}
           >
             📱 Mobile Number
-          </button>
-          <button 
-            type="button"
-            className={`tab-btn ${loginMethod === 'email' ? 'active' : ''}`}
+          </Button>
+          <Button 
+            variant={loginMethod === 'email' ? 'primary' : 'secondary'}
+            size="sm"
             onClick={() => setLoginMethod('email')}
           >
             ✉️ Email Address
-          </button>
+          </Button>
         </div>
 
         <form onSubmit={handleSubmit} className="login-form">
           {loginMethod === 'phone' ? (
             <>
-              <div className="form-group">
-                <label htmlFor="phone">Phone Number</label>
-                <input 
-                  type="tel" 
-                  id="phone" 
-                  placeholder="Enter 10-digit mobile number" 
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  pattern="[0-9]{10}"
-                  required 
-                />
-              </div>
+              <Input 
+                id="phone"
+                label="Phone Number"
+                type="tel"
+                placeholder="Enter 10-digit mobile number"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                required={true}
+                helperText="Use any 10 digits to test OTP"
+              />
               {otpSent && (
-                <div className="form-group animate-fade-in">
-                  <label htmlFor="otp">Enter 6-Digit OTP (Use: 123456)</label>
-                  <input 
-                    type="text" 
-                    id="otp" 
-                    placeholder="Enter 6-digit OTP code" 
-                    maxLength="6"
-                    required 
-                  />
-                </div>
+                <Input 
+                  id="otp"
+                  label="Enter 6-Digit OTP (Use: 123456)"
+                  type="text"
+                  placeholder="Enter 6-digit OTP code"
+                  required={true}
+                />
               )}
             </>
           ) : (
             <>
-              <div className="form-group">
-                <label htmlFor="email">Email Address</label>
-                <input 
-                  type="email" 
-                  id="email" 
-                  placeholder="farmer@khetidwar.gov.in" 
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required 
-                />
-              </div>
-              <div className="form-group">
-                <label htmlFor="password">Password</label>
-                <input 
-                  type="password" 
-                  id="password" 
-                  placeholder="••••••••" 
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required 
-                />
-              </div>
+              <Input 
+                id="email"
+                label="Email Address"
+                type="email"
+                placeholder="farmer@khetidwar.gov.in"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required={true}
+              />
+              <Input 
+                id="password"
+                label="Password"
+                type="password"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required={true}
+              />
             </>
           )}
 
-          <button type="submit" className="login-submit-btn">
+          <Button type="submit" variant="primary" className="login-submit-btn">
             {loginMethod === 'phone' ? (otpSent ? 'Verify & Login' : 'Send OTP') : 'Sign In'}
-          </button>
+          </Button>
         </form>
 
         <div className="login-footer-links">

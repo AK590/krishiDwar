@@ -66,7 +66,7 @@ async function run() {
     });
 
     // Draw header logo
-    page.drawText('🌿 KhetiDwar', {
+    page.drawText('KhetiDwar', {
       x: 40,
       y: A4_HEIGHT - 60,
       size: 20,

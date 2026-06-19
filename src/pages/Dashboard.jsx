@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Button, Input, Loader, Toast } from '../components/ui';
 import './Pages.css';
 
 export default function Dashboard({ user }) {
@@ -16,6 +17,10 @@ export default function Dashboard({ user }) {
 
   // Mandi Search state
   const [mandiSearch, setMandiSearch] = useState('');
+
+  // Toast notification state
+  const [toastMsg, setToastMsg] = useState('');
+  const [toastType, setToastType] = useState('success');
 
   const mandiRates = [
     { crop: 'Wheat', rate: '2,450', district: 'Dehradun', trend: 'High' },
@@ -41,42 +46,50 @@ export default function Dashboard({ user }) {
     } else {
       setPredictedCrop('Millets / Pulses');
     }
+    setToastType('success');
+    setToastMsg('Crop recommendation analyzed successfully!');
   };
 
   const handleScan = (e) => {
     e.preventDefault();
+    if (scanState === 'scanning') return;
+
     setScanState('scanning');
     setScanProgress(0);
     setScanResult(null);
 
     let current = 0;
     const interval = setInterval(() => {
-      current += 5;
+      current += 10;
       setScanProgress(current);
       if (current >= 100) {
         clearInterval(interval);
         setScanState('done');
+        let resultObj = null;
         if (scanCrop === 'Tomato') {
-          setScanResult({
+          resultObj = {
             disease: 'Early Blight (Alternaria solani)',
             severity: 'Medium',
             remedy: 'Apply organic copper-based fungicide. Prune the lowest leaves to increase aeration, and avoid overhead watering.'
-          });
+          };
         } else if (scanCrop === 'Potato') {
-          setScanResult({
+          resultObj = {
             disease: 'Late Blight (Phytophthora infestans)',
             severity: 'High',
             remedy: 'Urgently harvest early spuds. Dispose of affected foliage (do not compost). Apply metalaxyl-based organic sprays.'
-          });
+          };
         } else {
-          setScanResult({
+          resultObj = {
             disease: 'Healthy Leaf Detected',
             severity: 'None',
             remedy: 'No disease detected. Continue normal irrigation cycles and maintain a balanced organic NPK fertilization schedule.'
-          });
+          };
         }
+        setScanResult(resultObj);
+        setToastType(resultObj.severity === 'None' ? 'success' : resultObj.severity === 'High' ? 'error' : 'warning');
+        setToastMsg(`Scan complete: ${resultObj.disease}`);
       }
-    }, 100);
+    }, 150);
   };
 
   return (
@@ -149,7 +162,7 @@ export default function Dashboard({ user }) {
                 <input type="range" min="0" max="140" value={soilK} onChange={(e) => setSoilK(Number(e.target.value))} />
               </div>
               
-              <button type="submit" className="predict-btn">Predict Crop</button>
+              <Button type="submit" variant="primary" className="predict-btn">Predict Crop</Button>
             </form>
 
             {predictedCrop && (
@@ -173,6 +186,7 @@ export default function Dashboard({ user }) {
                   value={scanCrop} 
                   onChange={(e) => setScanCrop(e.target.value)}
                   className="crop-select-dropdown"
+                  disabled={scanState === 'scanning'}
                 >
                   <option value="Tomato">Tomato</option>
                   <option value="Potato">Potato</option>
@@ -182,19 +196,29 @@ export default function Dashboard({ user }) {
 
               <div className="form-group">
                 <label>Leaf Image Capture</label>
-                <div className="file-upload-box" onClick={handleScan}>
-                  <div className="upload-icon">📸</div>
-                  {scanState === 'idle' && <p>Click here to simulate Leaf Camera scan</p>}
-                  {scanState === 'scanning' && <span className="scanning-pulse">Scanning Leaf Matrix... {scanProgress}%</span>}
-                  {scanState === 'done' && <p style={{ color: '#10b981' }}>Leaf Image Captured & Processed ✓</p>}
+                <div 
+                  className={`file-upload-box ${scanState === 'scanning' ? 'uploading' : ''}`}
+                  onClick={handleScan}
+                >
+                  {scanState === 'idle' && (
+                    <>
+                      <div className="upload-icon">📸</div>
+                      <p>Click here to simulate Leaf Camera scan</p>
+                    </>
+                  )}
+                  {scanState === 'scanning' && (
+                    <div className="scanner-loader-wrapper">
+                      <Loader size="md" label={`Scanning leaf... ${scanProgress}%`} />
+                    </div>
+                  )}
+                  {scanState === 'done' && (
+                    <>
+                      <div className="upload-icon" style={{ color: '#10b981' }}>✓</div>
+                      <p style={{ color: '#10b981', fontWeight: 600 }}>Leaf Processed successfully!</p>
+                    </>
+                  )}
                 </div>
               </div>
-
-              {scanState === 'scanning' && (
-                <div className="scan-progress-bar">
-                  <div className="scan-progress-inner" style={{ width: `${scanProgress}%` }}></div>
-                </div>
-              )}
             </form>
 
             {scanState === 'done' && scanResult && (
@@ -242,18 +266,17 @@ export default function Dashboard({ user }) {
 
           {/* Mandi Live Rates */}
           <section className="dashboard-panel mandi-panel">
-            <h2>Mandi Rates live Search</h2>
+            <h2>Mandi Rates Live Search</h2>
             <p className="panel-desc">Search current crop prices across Uttarakhand mandis.</p>
-            <div className="mandi-search-wrapper">
-              <input 
-                type="text" 
-                placeholder="Search by crop name or district..." 
-                className="mandi-search-input"
-                value={mandiSearch}
-                onChange={(e) => setMandiSearch(e.target.value)}
-              />
-            </div>
-            <div className="mandi-rate-list">
+            
+            <Input 
+              id="mandi-search"
+              placeholder="Search by crop name or district..."
+              value={mandiSearch}
+              onChange={(e) => setMandiSearch(e.target.value)}
+            />
+            
+            <div className="mandi-rate-list" style={{ marginTop: '16px' }}>
               {filteredRates.length > 0 ? (
                 filteredRates.map((item, index) => (
                   <div key={index} className="mandi-rate-item animate-fade-in">
@@ -296,6 +319,15 @@ export default function Dashboard({ user }) {
           </section>
         </div>
       </div>
+
+      {/* Render Toast Notifications */}
+      {toastMsg && (
+        <Toast 
+          message={toastMsg} 
+          type={toastType} 
+          onClose={() => setToastMsg('')} 
+        />
+      )}
     </div>
   );
 }
